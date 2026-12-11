@@ -33,6 +33,18 @@ jobs:
         with:
           name: screenshots
           path: shots
+      - name: Skrinshotlarni ci-shots branchiga yuborish
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan ci-shots
+          git rm -rf --cached . | Out-Null
+          Get-ChildItem -Force | Where-Object { $_.Name -notin @('shots','.git') } | ForEach-Object { Remove-Item -Recurse -Force $_.FullName }
+          git add shots
+          git commit -m "ci shots" | Out-Null
+          git push -f origin ci-shots
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
