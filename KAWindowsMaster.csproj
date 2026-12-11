@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>KAWindowsMaster</AssemblyName>
+    <RootNamespace>KA</RootNamespace>
+    <StartupObject>KA.Program</StartupObject>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>KA Windows Master</Product>
+    <Company>Kompyuter Akademiyasi</Company>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Engine\Settings.ps1" LogicalName="Settings.ps1" />
+    <EmbeddedResource Include="Engine\Hardware.ps1" LogicalName="Hardware.ps1" />
+  </ItemGroup>
+</Project>
