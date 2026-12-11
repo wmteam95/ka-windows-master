@@ -97,13 +97,13 @@ namespace KA
             _rows = new StackPanel();
             var card = T.Card(_rows);
             _status = T.Text("", 13, false, T.Muted);
-            _status.Margin = new Thickness(0, 0, 14, 0);
+            _status.Margin = new Thickness(0, 10, 0, 0);
 
             _rp = new CheckBox { Content = "Tiklash nuqtasi yaratilsin", IsChecked = true, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0) };
             var bar = new DockPanel { LastChildFill = false };
             var left = T.HStack(T.Btn("Hammasini tanlash", SelectAll, false, 32), T.Btn("Tanlovni tozalash", ClearAll, false, 32));
             DockPanel.SetDock(left, Dock.Left);
-            var right = T.HStack(_status, _rp, T.Btn("Tanlanganlarni qo'llash", Apply, true));
+            var right = T.HStack(_rp, T.Btn("Qo'llash", Apply, true));
             DockPanel.SetDock(right, Dock.Right);
             bar.Children.Add(left);
             bar.Children.Add(right);
@@ -113,10 +113,13 @@ namespace KA
             var grid = new Grid();
             grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             var sv = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = card };
             grid.Children.Add(sv);
-            Grid.SetRow(barCard, 1);
-            barCard.Margin = new Thickness(0, 14, 0, 0);
+            Grid.SetRow(_status, 1);
+            grid.Children.Add(_status);
+            Grid.SetRow(barCard, 2);
+            barCard.Margin = new Thickness(0, 8, 0, 0);
             grid.Children.Add(barCard);
 
             Fill();

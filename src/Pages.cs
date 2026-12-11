@@ -3,6 +3,7 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 
 namespace KA
 {
@@ -73,15 +74,14 @@ namespace KA
             t.Children.Add(T.Text(OsName() + " · Administrator rejimi", 14, false, T.Muted));
             info.Children.Add(t);
 
-            var wrap = new WrapPanel { Margin = new Thickness(0, 14, 0, 0) };
+            var wrap = new UniformGrid { Columns = 3, Margin = new Thickness(0, 14, -14, 0) };
             foreach (var g in new[] { "uskuna", "sozlama", "ochirish" })
             {
                 if (g == "uskuna") wrap.Children.Add(Tile("Uskuna va drayverlar", "Qurilmalar, batareya, disk, drayverlar", "Tekshirish", "nt", () => Win.Navigate("hw")));
                 if (g == "sozlama") wrap.Children.Add(Tile("Sozlamalar", "19 ta sozlama, 5 bo'limda", "Ochish", "nt", () => Win.Navigate("s_explorer")));
                 if (g == "ochirish") wrap.Children.Add(Tile("Dasturlarni o'chirish", "Keraksiz dasturlarni qoldig'i bilan tozalash", "Ochish", "nt", () => Win.Navigate("un")));
             }
-            foreach (var c in wrap.Children) ((FrameworkElement)c).Width = 300;
-
+            
             var log = new StackPanel();
             if (Session.Log.Count == 0) log.Children.Add(new TextBlock { Text = "Hozircha amallar yo'q", Margin = new Thickness(18, 16, 18, 16), Foreground = T.Muted });
             foreach (var it in Session.Log.AsEnumerable().Reverse().Take(6))
