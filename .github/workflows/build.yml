@@ -33,6 +33,11 @@ jobs:
         with:
           name: screenshots
           path: shots
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: publish/KAWindowsMaster.exe
       - name: Skrinshotlarni ci-shots branchiga yuborish
         if: always()
         shell: pwsh
@@ -45,8 +50,3 @@ jobs:
           git add shots
           git commit -m "ci shots" | Out-Null
           git push -f origin ci-shots
-      - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: publish/KAWindowsMaster.exe
